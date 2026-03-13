@@ -78,6 +78,7 @@ export function AuthButton() {
       callback: handleCredentialResponse,
       auto_select: false,
       cancel_on_tap_outside: true,
+      use_fedcm_for_prompt: false,
     });
 
     // Render the Google button in our hidden div
@@ -176,8 +177,8 @@ export function AuthButton() {
 
   return (
     <>
-      {/* Hidden Google button for fallback */}
-      <div ref={buttonRef} className="hidden" />
+      {/* Off-screen Google button for fallback (must be rendered, not display:none) */}
+      <div ref={buttonRef} className="absolute -left-[9999px] opacity-0" />
       <Button
         variant="outline"
         size="sm"
